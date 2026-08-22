@@ -9,116 +9,607 @@
   <meta name="apple-mobile-web-app-title" content="Coins">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Get Coins</title>
+
+  <title>Coins Demo</title>
+
   <style>
     *{box-sizing:border-box}
-    html,body{margin:0;background:#f5f5f6;color:#080808;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-    body{min-height:100vh}
-    .app{max-width:900px;margin:auto;min-height:100vh;background:#f5f5f6}
-    header{height:74px;background:#fff;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:3;border-bottom:1px solid #eee}
-    header h1{font-size:28px;margin:0;font-weight:750}
-    .back{position:absolute;left:18px;font-size:43px;line-height:1;font-weight:250;top:13px}
-    .history{position:absolute;right:20px;font-size:28px}
-    .content{padding:22px 18px 150px}
-    .card{background:#fff;border-radius:18px;margin-bottom:24px;overflow:hidden}
-    .balance{padding:30px 34px 34px}
-    .label{font-size:25px;margin-bottom:22px}
-    .coins{display:flex;align-items:center;gap:12px;font-size:65px;font-weight:800;letter-spacing:-2px}
-    .coin{width:62px;height:62px;border-radius:50%;background:linear-gradient(#ffd84b,#ffb900);border:3px solid #f0a800;display:grid;place-items:center;box-shadow:inset 0 0 0 5px #ffca2f;color:#fff;font-size:34px;font-weight:900}
-    .promo{background:#fff0f3;padding:32px 34px 28px;display:flex;align-items:center;justify-content:space-between}
-    .promo h2{font-size:25px;margin:0 0 10px;line-height:1.25}
-    .pink{color:#ff3155}
-    .promo p{font-size:20px;line-height:1.35;margin:0;max-width:620px}
-    .rose{font-size:70px;margin-left:15px}
-    .recharge{padding:28px 34px 35px}
-    .recharge h2{font-size:27px;margin:0 0 25px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .pack{border:0;border-radius:17px;background:#f0f0f2;padding:22px 8px 18px;text-align:center;min-height:130px;font-size:27px;font-weight:800;cursor:pointer}
-    .pack.selected{background:#fff3f5;outline:3px solid #ff3155}
-    .pack small{display:block;color:#777;font-size:21px;font-weight:500;margin-top:5px}
-    .bonus{color:#555}
-    .bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:18px 28px 25px;border-top:1px solid #eee;z-index:4}
-    .bottom-inner{max-width:900px;margin:auto}
-    .terms{color:#777;font-size:17px;line-height:1.35;margin:0 0 17px}
-    .btn{width:100%;border:0;background:#ff3155;color:#fff;border-radius:42px;padding:19px;font-size:25px;font-weight:700}
-    .toast{position:fixed;left:50%;bottom:145px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:15px 22px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:9;text-align:center}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    @media(max-width:650px){
-      header{height:72px}.content{padding:16px 16px 145px}
-      .balance{padding:28px 34px}.coins{font-size:61px}.coin{width:58px;height:58px}
-      .promo{padding:27px 34px}.promo h2{font-size:23px}.promo p{font-size:18px}.rose{font-size:58px}
-      .recharge{padding:27px 34px}.grid{gap:14px}.pack{font-size:24px;min-height:116px}
-      .pack small{font-size:18px}.bottom{padding:15px 18px 20px}.terms{font-size:15px}
+
+    html,body{
+      margin:0;
+      background:#f5f5f6;
+      color:#080808;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif
     }
+
+    body{
+      min-height:100vh
+    }
+
+    .app{
+      max-width:900px;
+      margin:auto;
+      min-height:100vh;
+      background:#f5f5f6
+    }
+
+    header{
+      height:74px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:sticky;
+      top:0;
+      z-index:3;
+      border-bottom:1px solid #eee
+    }
+
+    header h1{
+      font-size:28px;
+      margin:0;
+      font-weight:750
+    }
+
+    .back{
+      position:absolute;
+      left:18px;
+      font-size:43px;
+      line-height:1;
+      font-weight:250;
+      top:13px;
+      cursor:pointer
+    }
+
+    .history{
+      position:absolute;
+      right:20px;
+      font-size:28px
+    }
+
+    .content{
+      padding:22px 18px 40px
+    }
+
+    .card{
+      background:#fff;
+      border-radius:18px;
+      margin-bottom:20px;
+      overflow:hidden
+    }
+
+    .balance{
+      padding:30px 34px 34px
+    }
+
+    .label{
+      font-size:22px;
+      margin-bottom:20px;
+      color:#555
+    }
+
+    .coins{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:58px;
+      font-weight:800;
+      letter-spacing:-2px
+    }
+
+    .coin{
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      background:linear-gradient(#ffd84b,#ffb900);
+      border:3px solid #f0a800;
+      display:grid;
+      place-items:center;
+      box-shadow:inset 0 0 0 5px #ffca2f;
+      color:#fff;
+      font-size:31px;
+      font-weight:900;
+      flex-shrink:0
+    }
+
+    .transfer{
+      padding:30px 34px 34px
+    }
+
+    .transfer h2{
+      margin:0 0 8px;
+      font-size:27px
+    }
+
+    .subtitle{
+      color:#777;
+      font-size:17px;
+      margin:0 0 25px
+    }
+
+    .field-label{
+      font-size:17px;
+      font-weight:650;
+      margin-bottom:9px
+    }
+
+    .input{
+      width:100%;
+      height:58px;
+      border:1px solid #ddd;
+      background:#f7f7f8;
+      border-radius:13px;
+      padding:0 17px;
+      font-size:18px;
+      outline:none;
+      transition:.2s
+    }
+
+    .input:focus{
+      border-color:#ff3155;
+      background:#fff
+    }
+
+    .amount-box{
+      margin-top:20px;
+      background:#f7f7f8;
+      border-radius:14px;
+      padding:18px
+    }
+
+    .amount-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between
+    }
+
+    .amount-title{
+      color:#666;
+      font-size:16px
+    }
+
+    .amount{
+      font-size:25px;
+      font-weight:800
+    }
+
+    .send-btn{
+      width:100%;
+      border:0;
+      background:#ff3155;
+      color:#fff;
+      border-radius:40px;
+      padding:18px;
+      font-size:21px;
+      font-weight:700;
+      margin-top:24px;
+      cursor:pointer
+    }
+
+    .send-btn:active{
+      transform:scale(.98)
+    }
+
+    .demo-note{
+      text-align:center;
+      color:#999;
+      font-size:13px;
+      margin:18px 0 0
+    }
+
+    /* PROCESSING SCREEN */
+
+    .status-screen{
+      display:none;
+      min-height:calc(100vh - 74px);
+      background:#fff;
+      padding:70px 30px 40px;
+      text-align:center
+    }
+
+    .status-screen.active{
+      display:flex;
+      flex-direction:column;
+      align-items:center
+    }
+
+    .status-icon{
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      background:#fff0f3;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:28px
+    }
+
+    .spinner{
+      width:48px;
+      height:48px;
+      border:5px solid #ffd2da;
+      border-top-color:#ff3155;
+      border-radius:50%;
+      animation:spin 1s linear infinite
+    }
+
+    @keyframes spin{
+      to{transform:rotate(360deg)}
+    }
+
+    .status-title{
+      font-size:31px;
+      font-weight:800;
+      margin:0 0 12px
+    }
+
+    .status-text{
+      color:#777;
+      font-size:18px;
+      line-height:1.45;
+      max-width:500px;
+      margin:0
+    }
+
+    .recipient{
+      margin-top:30px;
+      background:#f7f7f8;
+      border-radius:17px;
+      padding:20px 28px;
+      width:100%;
+      max-width:500px
+    }
+
+    .recipient-label{
+      color:#888;
+      font-size:14px;
+      margin-bottom:7px
+    }
+
+    .recipient-name{
+      font-size:21px;
+      font-weight:750
+    }
+
+    /* COMPLETED */
+
+    .completed-icon{
+      width:100px;
+      height:100px;
+      border-radius:50%;
+      background:#eaf8ef;
+      color:#20a65a;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:55px;
+      font-weight:700;
+      margin-bottom:28px
+    }
+
+    .completed{
+      display:none
+    }
+
+    .completed.active{
+      display:flex
+    }
+
+    .back-btn{
+      width:100%;
+      max-width:500px;
+      border:0;
+      background:#111;
+      color:#fff;
+      border-radius:40px;
+      padding:17px;
+      font-size:19px;
+      font-weight:700;
+      margin-top:30px;
+      cursor:pointer
+    }
+
+    @media(max-width:650px){
+
+      header{
+        height:72px
+      }
+
+      .content{
+        padding:16px 16px 30px
+      }
+
+      .balance{
+        padding:27px 30px
+      }
+
+      .coins{
+        font-size:50px
+      }
+
+      .coin{
+        width:54px;
+        height:54px;
+        font-size:28px
+      }
+
+      .transfer{
+        padding:27px 30px 32px
+      }
+    }
+
     @media(max-width:430px){
-      header h1{font-size:26px}.back{left:14px}.history{right:14px}
-      .balance{padding:27px 34px}.label{font-size:23px}.coins{font-size:57px}
-      .promo{padding:28px 34px}.rose{font-size:45px}.promo p{font-size:17px}
-      .recharge{padding:25px 34px 30px}.grid{gap:12px}
-      .pack{font-size:21px;padding:18px 4px;min-height:105px}.pack small{font-size:16px}
+
+      header h1{
+        font-size:25px
+      }
+
+      .balance{
+        padding:25px 26px
+      }
+
+      .label{
+        font-size:20px
+      }
+
+      .coins{
+        font-size:42px;
+        letter-spacing:-1.5px
+      }
+
+      .coin{
+        width:48px;
+        height:48px;
+        font-size:25px
+      }
+
+      .transfer{
+        padding:25px 26px 30px
+      }
+
+      .transfer h2{
+        font-size:25px
+      }
     }
   </style>
 </head>
+
 <body>
+
 <div class="app">
+
   <header>
     <div class="back">‹</div>
-    <h1>Get Coins</h1>
+    <h1>Coins</h1>
     <div class="history">◫</div>
   </header>
 
-  <main class="content">
+
+  <!-- MAIN SCREEN -->
+
+  <main class="content" id="mainScreen">
+
     <section class="card balance">
-      <div class="label">Coin balance</div>
-      <div class="coins"><span class="coin">♪</span><span id="balance">25,000,000</span></div>
-    </section>
 
-    <section class="card">
-      <div class="promo">
-        <div>
-          <h2><span class="pink">Bonus Roses &amp; Coins</span> on first recharge</h2>
-          <p>Get Rose x3 in your backpack – Rose x1 ready to be sent instantly, and the rest in 24 hours! Ends in 7 days</p>
-        </div>
-        <div class="rose">🌹</div>
+      <div class="label">
+        Coin balance
       </div>
 
-      <div class="recharge">
-        <h2>Recharge</h2>
-        <div class="grid">
-          <button class="pack selected" data-coins="22">🪙22 <span class="bonus">+12</span><small>0,39 €</small></button>
-          <button class="pack" data-coins="70">🪙70 <span class="bonus">+47</span><small>1,09 €</small></button>
-          <button class="pack" data-coins="350">🪙350 <span class="bonus">+97</span><small>5,09 €</small></button>
-          <button class="pack" data-coins="700">🪙700 <span class="bonus">+197</span><small>10,49 €</small></button>
-          <button class="pack" data-coins="1400">🪙1,400 <span class="bonus">+297</span><small>20,49 €</small></button>
-          <button class="pack" data-coins="3500">🪙3,500 <span class="bonus">+497</span><small>50,90 €</small></button>
-          <button class="pack" data-coins="7000">🪙7,000 <span class="bonus">+697</span><small>101,99 €</small></button>
-          <button class="pack" data-coins="17500">🪙17,500 <span class="bonus">+997</span><small>254,99 €</small></button>
-        </div>
+      <div class="coins">
+        <span class="coin">♪</span>
+        <span>25,000,000</span>
       </div>
+
     </section>
+
+
+    <section class="card transfer">
+
+      <h2>Send Coins</h2>
+
+      <p class="subtitle">
+        Enter the username you want to send coins to.
+      </p>
+
+
+      <div class="field-label">
+        Username
+      </div>
+
+      <input
+        class="input"
+        id="username"
+        type="text"
+        placeholder="@username"
+        autocomplete="off"
+      >
+
+
+      <div class="amount-box">
+
+        <div class="amount-row">
+
+          <div>
+            <div class="amount-title">
+              Coins to send
+            </div>
+          </div>
+
+          <div class="amount">
+            🪙 25,000,000
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <button class="send-btn" id="sendBtn">
+        Send Coins
+      </button>
+
+      <p class="demo-note">
+        Demo only · No real transaction or payment is processed.
+      </p>
+
+    </section>
+
   </main>
 
-  <div class="bottom">
-    <div class="bottom-inner">
-      <p class="terms">By continuing, you agree to the Virtual Items Policy. This is a private prank/demo and does not process payments.</p>
-      <button class="btn" id="recharge">Recharge</button>
+
+  <!-- PROCESSING -->
+
+  <section class="status-screen" id="processingScreen">
+
+    <div class="status-icon">
+      <div class="spinner"></div>
     </div>
-  </div>
+
+    <h2 class="status-title">
+      Processing Transfer
+    </h2>
+
+    <p class="status-text">
+      Your coin transfer is being processed.
+      Please wait...
+    </p>
+
+    <div class="recipient">
+
+      <div class="recipient-label">
+        Sending to
+      </div>
+
+      <div class="recipient-name" id="processingUsername">
+        @username
+      </div>
+
+    </div>
+
+    <p class="demo-note">
+      Demo simulation · No real transaction is taking place.
+    </p>
+
+  </section>
+
+
+  <!-- COMPLETED -->
+
+  <section class="status-screen completed" id="completedScreen">
+
+    <div class="completed-icon">
+      ✓
+    </div>
+
+    <h2 class="status-title">
+      Transfer Completed
+    </h2>
+
+    <p class="status-text">
+      The simulated coin transfer has been completed successfully.
+    </p>
+
+    <div class="recipient">
+
+      <div class="recipient-label">
+        Recipient
+      </div>
+
+      <div class="recipient-name" id="completedUsername">
+        @username
+      </div>
+
+      <div style="margin-top:10px;font-size:18px;font-weight:700">
+        🪙 25,000,000 Coins
+      </div>
+
+    </div>
+
+    <p class="demo-note">
+      DEMO · No real coins were transferred.
+    </p>
+
+    <button class="back-btn" id="againBtn">
+      Done
+    </button>
+
+  </section>
+
 </div>
 
-<div class="toast" id="toast">😂 PRANK! These coins are only a demo.</div>
 
 <script>
-  document.querySelectorAll('.pack').forEach(p=>{
-    p.addEventListener('click',()=>{
-      document.querySelectorAll('.pack').forEach(x=>x.classList.remove('selected'));
-      p.classList.add('selected');
-    });
+
+  const mainScreen = document.getElementById("mainScreen");
+  const processingScreen = document.getElementById("processingScreen");
+  const completedScreen = document.getElementById("completedScreen");
+
+  const usernameInput = document.getElementById("username");
+  const processingUsername = document.getElementById("processingUsername");
+  const completedUsername = document.getElementById("completedUsername");
+
+  const sendBtn = document.getElementById("sendBtn");
+  const againBtn = document.getElementById("againBtn");
+
+
+  sendBtn.addEventListener("click", () => {
+
+    let username = usernameInput.value.trim();
+
+    if(!username){
+      usernameInput.focus();
+      usernameInput.style.borderColor = "#ff3155";
+      return;
+    }
+
+    if(!username.startsWith("@")){
+      username = "@" + username;
+    }
+
+    processingUsername.textContent = username;
+    completedUsername.textContent = username;
+
+    mainScreen.style.display = "none";
+    processingScreen.classList.add("active");
+
+    /*
+      Processing animation.
+      After 4 seconds the demo changes to Completed.
+    */
+
+    setTimeout(() => {
+
+      processingScreen.classList.remove("active");
+      completedScreen.classList.add("active");
+
+    }, 4000);
+
   });
-  document.getElementById('recharge').addEventListener('click',()=>{
-    document.getElementById('toast').classList.add('show');
-    setTimeout(()=>document.getElementById('toast').classList.remove('show'),3000);
+
+
+  againBtn.addEventListener("click", () => {
+
+    completedScreen.classList.remove("active");
+    mainScreen.style.display = "block";
+
+    usernameInput.value = "";
+    usernameInput.style.borderColor = "#ddd";
+
   });
-</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js")}</script>
+
+
+  usernameInput.addEventListener("input", () => {
+    usernameInput.style.borderColor = "#ddd";
+  });
+
+</script>
+
+
+<script>
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js");
+  }
+</script>
+
 </body>
 </html>
